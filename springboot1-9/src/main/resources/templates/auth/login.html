@@ -1,0 +1,41 @@
+<!DOCTYPE html>
+<html lang="vi" xmlns:th="http://www.thymeleaf.org">
+<head>
+	<meta charset="UTF-8">
+	<title>Đăng nhập - UTEShop</title>
+	<meta name="viewport" content="width=device-width, initial-scale=1">
+	<link rel="stylesheet" th:href="@{/css/app.css}">
+</head>
+<body class="auth-page">
+<div class="auth-card">
+	<h1 class="logo">UTEShop</h1>
+	<p class="subtitle">Đăng nhập để tiếp tục</p>
+
+	<div class="alert error" th:if="${param.error}">Username/email hoặc mật khẩu không đúng.</div>
+	<div class="alert success" th:if="${param.logout}">Bạn đã đăng xuất.</div>
+
+	<form th:action="@{/login}" method="post">
+		<div class="field">
+			<label for="username">Username hoặc Email</label>
+			<div class="input-wrap">
+				<input id="username" type="text" name="username" placeholder="user01 hoặc user01@gmail.com" required autofocus>
+			</div>
+		</div>
+		<div class="field">
+			<label for="password">Mật khẩu</label>
+			<div class="input-wrap">
+				<input id="password" type="password" name="password" placeholder="Nhập mật khẩu" required>
+				<button type="button" class="toggle-pw" onclick="var p=document.getElementById('password');var s=p.type==='password';p.type=s?'text':'password';this.textContent=s?'Ẩn':'Hiện';">Hiện</button>
+			</div>
+		</div>
+		<button class="btn-primary" type="submit">Đăng nhập</button>
+	</form>
+
+	<!-- Gợi ý tài khoản thử, xóa khối này khi nộp bài/triển khai thật -->
+	<div class="hint">
+		Tài khoản thử: <code>user01</code> / <code>123456</code><br>
+		Quản trị: <code>admin01</code> / <code>123456</code>
+	</div>
+</div>
+</body>
+</html>
